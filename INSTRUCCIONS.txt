@@ -1,0 +1,44 @@
+CARTES ALS REIS — COM POSAR-LA EN MARXA
+=======================================
+
+La web està a GitHub Pages (l'enllaç que comparteixes per WhatsApp) i les
+cartes es guarden en un full de Google teu, a través d'Apps Script.
+La família NO necessita cap compte.
+
+A) EL SERVIDOR (full de Google + Apps Script) — només una vegada
+   1. Ves a https://sheets.new i posa-li de nom: Cartes als Reis
+   2. Menú Extensions → Apps Script.
+   3. Esborra tot el que hi ha a Code.gs i enganxa-hi el contingut de
+      Code.gs d'aquest repositori. Prem el disquet (Desa).
+   4. Implementa → Implementació nova → roda dentada → "Aplicació web".
+        Executa com a: Jo
+        Qui hi té accés: Qualsevol usuari   ← important!
+      Prem "Implementa" i autoritza els permisos
+      (si surt "Google no ha verificat l'aplicació": Configuració avançada
+       → Ves a Cartes als Reis → Permet; és normal, l'has creada tu).
+   5. Copia l'"URL de l'aplicació web" (acaba en /exec).
+
+B) CONNECTAR LA WEB AMB EL SERVIDOR
+   A index.html, busca la línia:
+        var API_URL = "";
+   i posa-hi l'adreça entre les cometes:
+        var API_URL = "https://script.google.com/macros/s/..../exec";
+   (O passa-la a Claude perquè ho faci i ho pugi.)
+
+C) ACTIVAR GITHUB PAGES — només una vegada
+   Al repositori de GitHub: Settings → Pages →
+   Source: "Deploy from a branch" → Branch: main · carpeta / (root) → Save.
+   Al cap d'un minut, l'enllaç de la web apareix a la mateixa pàgina
+   (https://<el-teu-usuari>.github.io/<nom-del-repositori>/).
+
+D) COMPARTIR
+   Enganxa l'enllaç de GitHub Pages a Missatge_WhatsApp.txt i envia'l.
+
+COSES BONES DE SABER
+- Les cartes queden al teu full (pestanyes "Cartes" i "Regals").
+- Si canvies Code.gs: Implementa → Gestiona les implementacions → llapis
+  → Versió nova → Implementa. L'adreça /exec no canvia.
+- Qualsevol persona amb l'enllaç pot escriure i esborrar cartes:
+  comparteix-lo només amb la família.
+- Mentre API_URL estigui buida, la web funciona en mode de prova
+  (cartes d'exemple, no es desa res).

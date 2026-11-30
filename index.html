@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes als Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Kalam:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root {
+  --nit: #0d1130; --nit2: #19205a; --nit3: #2a2f78; --duna: #c98f4a; --duna2: #a8713a;
+  --or: #f0c04f; --or-clar: #fbe3a0; --estel: #fff8e1; --boira: #b4b9e0;
+  --paper: #fdf6e4; --ratlla: #eadfc3; --tinta: #2b2540; --tinta2: #6c6483;
+  --melcior: #c9921b; --gaspar: #2f7d5b; --baltasar: #6b3fa0; --tots: #a3324f;
+  --ok: #1e6b47; --ok-bg: #dff2e7; --meu-bg: #fdefc6; --perill: #a3324f;
+  --f-titol: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --f-cap: "Cinzel", Georgia, serif;
+  --f-text: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-ma: "Kalam", "Comic Sans MS", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--nit); color: var(--estel); font-family: var(--f-text); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+button, input, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; border-radius: 6px; }
+
+/* ===== CEL ===== */
+.cel { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--nit) 0%, var(--nit2) 55%, var(--nit3) 100%); padding: 28px 16px 0; text-align: center; }
+#estels { position: absolute; inset: 0; pointer-events: none; }
+.estel { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--estel); opacity: .8; }
+.fugaç { position: absolute; top: 12%; left: -10%; width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--estel)); opacity: 0; transform: rotate(-12deg); }
+.guia { width: 84px; height: 84px; position: relative; filter: drop-shadow(0 0 18px rgba(240,192,79,.7)); }
+.hero { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; max-width: 760px; margin: 0 auto; }
+.reis-noms { font-family: var(--f-cap); letter-spacing: .22em; font-size: .78rem; color: var(--or); text-transform: uppercase; }
+h1 { font-family: var(--f-titol); font-size: clamp(2.1rem, 8vw, 3.6rem); line-height: 1.05; margin: 0; color: var(--or-clar); text-shadow: 0 2px 18px rgba(240,192,79,.35); text-wrap: balance; }
+.lema { margin: 0; color: var(--boira); max-width: 52ch; }
+.compte { display: inline-flex; gap: 10px; align-items: baseline; background: rgba(255,255,255,.08); border: 1px solid rgba(240,192,79,.4); border-radius: 999px; padding: 8px 18px; margin-top: 4px; }
+.compte b { font-family: var(--f-cap); font-size: 1.6rem; color: var(--or); font-variant-numeric: tabular-nums; }
+.desert { position: relative; height: 180px; margin: 18px -16px 0; }
+.desert svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
+.caravana { position: absolute; bottom: 30px; left: 0; font-size: 2.1rem; white-space: nowrap; transform: translateX(-30%); }
+.caravana span { display: inline-block; transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .estel { animation: titil 3s ease-in-out infinite; }
+  @keyframes titil { 50% { opacity: .2; } }
+  .guia { animation: bateg 3.5s ease-in-out infinite; }
+  @keyframes bateg { 50% { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(240,192,79,.95)); } }
+  .fugaç { animation: fuga 9s linear infinite 2s; }
+  @keyframes fuga { 0% { left: -10%; top: 8%; opacity: 0; } 3% { opacity: 1; } 10% { left: 110%; top: 30%; opacity: 0; } 100% { left: 110%; opacity: 0; } }
+  .caravana { animation: camina 38s linear infinite -14s; }
+  @keyframes camina { from { transform: translateX(-40vw); } to { transform: translateX(110vw); } }
+  .caravana span { animation: balanceig 1.2s ease-in-out infinite; }
+  .caravana span:nth-child(2) { animation-delay: .3s; } .caravana span:nth-child(3) { animation-delay: .6s; }
+  @keyframes balanceig { 50% { transform: scaleX(-1) translateY(-4px); } }
+}
+
+/* ===== CAGANER ===== */
+.caganer { position: absolute; right: 6%; bottom: 6px; width: 150px; height: 150px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+.caganer svg { width: 100%; height: 100%; overflow: visible; }
+.caganer:hover svg { transform: rotate(-4deg); }
+.caganer .caca { transform-origin: 63px 72px; transform-box: view-box; }
+.plof { position: absolute; top: 0; right: -10px; font-family: var(--f-cap); font-weight: 700; font-size: 1.05rem; color: #fff; background: #7a4a1f; border-radius: 10px; padding: 2px 8px; opacity: 0; pointer-events: none; transform: scale(.6); }
+.caganer.fet .plof { opacity: 1; transform: scale(1); transition: transform .2s, opacity .2s; }
+.caganer.fet .caca { transform: scale(1.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .caganer svg { transition: transform .2s; }
+  .caganer .tuf { animation: pudor 2.2s ease-in-out infinite; }
+  .caganer .t2 { animation-delay: 1.1s; }
+  @keyframes pudor { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
+  .caganer.fet .caca { animation: bot .6s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes bot { 0% { transform: scale(.4); } 60% { transform: scale(1.5); } 100% { transform: scale(1.35); } }
+}
+@media (max-width: 520px) { .caganer { width: 108px; height: 108px; right: 2%; } .desert { height: 150px; } }
+
+/* ===== TIÓ ===== */
+.tio { position: absolute; left: 5%; bottom: 6px; width: 200px; height: 146px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+.tio svg { width: 100%; height: 100%; overflow: visible; }
+.regalet { position: absolute; left: 80%; bottom: 40px; font-size: 2.6rem; pointer-events: none; z-index: 3; }
+.bastonada { position: absolute; left: 40%; top: -30px; font-size: 2.2rem; pointer-events: none; z-index: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .tio.picat svg { animation: tremola .35s ease-in-out; }
+  @keyframes tremola { 25% { transform: rotate(-5deg) translateY(-3px); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } }
+  .bastonada { animation: cop .35s ease-in forwards; transform-origin: bottom left; }
+  @keyframes cop { 0% { transform: rotate(-60deg); opacity: 1; } 70% { transform: rotate(10deg); opacity: 1; } 100% { transform: rotate(10deg); opacity: 0; } }
+  .regalet { animation: surt 1.6s cubic-bezier(.2,.9,.3,1) forwards; }
+  @keyframes surt { 0% { transform: translate(0,0) scale(.3); opacity: 0; } 15% { opacity: 1; } 45% { transform: translate(40px,-70px) scale(1.2) rotate(15deg); } 80% { transform: translate(70px,-10px) scale(1) rotate(-6deg); opacity: 1; } 100% { transform: translate(72px,-6px) scale(1); opacity: 0; } }
+}
+@media (max-width: 520px) { .tio { width: 140px; height: 102px; left: 2%; } }
+
+/* ===== CREU I DIMONI ===== */
+.creu { position: absolute; left: 60%; bottom: 22px; width: 76px; height: 126px; z-index: 1; }
+.dimoni { position: absolute; left: 40%; bottom: 12px; width: 96px; height: 69px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
+.dimoni svg { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .dimoni svg { animation: treu 6s ease-in-out infinite; transform-origin: bottom center; }
+  @keyframes treu { 0%, 100% { transform: translateY(6px); } 20%, 70% { transform: translateY(0); } }
+  .dimoni .ulls { animation: parpella 4s steps(1) infinite; transform-origin: center 18px; transform-box: view-box; }
+  @keyframes parpella { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+}
+@media (max-width: 520px) { .creu { width: 54px; height: 90px; left: 58%; bottom: 18px; } .dimoni { width: 64px; height: 46px; left: 33%; } }
+
+/* ===== CONTINGUT ===== */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 24px; }
+.qui { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; justify-content: space-between; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 16px; }
+.qui-camp { display: grid; gap: 4px; flex: 1 1 240px; min-width: 0; }
+.qui-camp label { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--or-clar); }
+.qui-camp input { width: 100%; max-width: 320px; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.25); color: var(--estel); }
+.qui-camp small { color: var(--boira); font-size: .82rem; }
+.qui-camp.cal input { border-color: var(--or); box-shadow: 0 0 0 3px rgba(240,192,79,.4); }
+.btn { border: 0; cursor: pointer; border-radius: 999px; padding: 12px 22px; font-weight: 800; background: var(--or); color: #2a1f05; display: inline-flex; gap: 8px; align-items: center; box-shadow: 0 6px 18px rgba(240,192,79,.25); }
+.btn:hover { background: var(--or-clar); }
+.btn:disabled { opacity: .55; cursor: wait; }
+.btn.fluix { background: transparent; color: var(--tinta2); border: 1px solid #cfc4a6; box-shadow: none; }
+.avis { border-radius: 12px; padding: 12px 16px; background: rgba(240,192,79,.12); border: 1px solid rgba(240,192,79,.4); color: var(--or-clar); }
+.xifres { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--boira); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.xifres b { color: var(--or-clar); font-size: 1.05rem; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.xip { border: 1px solid rgba(255,255,255,.22); background: transparent; color: var(--estel); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: .9rem; }
+.xip[aria-pressed="true"] { background: var(--or); color: #2a1f05; border-color: var(--or); }
+
+/* ===== CARTES ===== */
+.graella { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; align-items: start; }
+.carta { --rei: var(--tots); background: var(--paper); background-image: repeating-linear-gradient(180deg, transparent 0 31px, var(--ratlla) 31px 32px); color: var(--tinta); border-radius: 6px 6px 16px 16px; padding: 20px; display: grid; gap: 10px; min-width: 0; position: relative; box-shadow: 0 16px 34px rgba(0,0,0,.4); border-top: 7px solid var(--rei); }
+.carta[data-rei="Melcior"] { --rei: var(--melcior); } .carta[data-rei="Gaspar"] { --rei: var(--gaspar); } .carta[data-rei="Baltasar"] { --rei: var(--baltasar); }
+.segell { position: absolute; top: -18px; right: 16px; width: 46px; height: 46px; border-radius: 50%; background: var(--rei); color: #fff; display: grid; place-items: center; font-size: 1.3rem; box-shadow: 0 4px 10px rgba(0,0,0,.3), inset 0 -3px 0 rgba(0,0,0,.2); }
+.carta h2 { margin: 0; font-family: var(--f-cap); font-size: 1.25rem; overflow-wrap: anywhere; padding-right: 50px; }
+.familia { font-size: .78rem; font-weight: 800; color: var(--tinta2); letter-spacing: .06em; text-transform: uppercase; margin-top: -6px; }
+.salutacio, .cos, .signa { font-family: var(--f-ma); font-size: 1.14rem; margin: 0; }
+.cos { line-height: 32px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.signa { text-align: right; }
+.demano { margin: 4px 0 0; font-weight: 800; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta2); }
+.regals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.regal { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; background: rgba(255,255,255,.75); border: 1px solid var(--ratlla); border-radius: 12px; padding: 8px 10px; }
+.regal-text { font-family: var(--f-ma); font-size: 1.1rem; flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
+.etiq { font-size: .8rem; font-weight: 800; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.etiq.agafat { background: var(--ok-bg); color: var(--ok); }
+.etiq.meu { background: var(--meu-bg); color: #7a5a00; }
+.regalo { position: relative; border: 1px solid var(--or); background: #fff; color: #6b4e00; font-weight: 800; font-size: .86rem; border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.regalo:hover { background: var(--meu-bg); }
+.desfer { border: 0; background: none; color: var(--tinta2); text-decoration: underline; cursor: pointer; font-size: .8rem; }
+.secret { margin: 0; font-size: .86rem; color: var(--tinta2); background: var(--meu-bg); border-radius: 10px; padding: 8px 10px; }
+.peu { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; border-top: 1px dashed var(--ratlla); padding-top: 8px; }
+.enllac { border: 0; background: none; color: var(--tinta2); font-weight: 700; cursor: pointer; font-size: .86rem; padding: 4px 6px; }
+.enllac.perill { color: var(--perill); }
+.confirma { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .86rem; color: var(--perill); font-weight: 700; }
+.buit { border: 2px dashed rgba(240,192,79,.45); border-radius: 18px; padding: 36px 20px; text-align: center; display: grid; gap: 10px; justify-items: center; color: var(--boira); }
+.buit h2 { margin: 0; font-family: var(--f-cap); color: var(--or-clar); }
+.buit .gran { font-size: 3rem; }
+
+/* ===== FORMULARI ===== */
+.editor { background: var(--paper); color: var(--tinta); border-radius: 18px; padding: 22px; display: grid; gap: 18px; box-shadow: 0 18px 44px rgba(0,0,0,.45); border-top: 7px solid var(--or); }
+.editor h2 { margin: 0; font-family: var(--f-cap); font-size: 1.45rem; }
+.pas { font-weight: 800; font-size: .82rem; letter-spacing: .06em; color: var(--tinta2); text-transform: uppercase; margin: 0 0 8px; }
+.reis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
+.rei { position: relative; cursor: pointer; }
+.rei input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.rei .fitxa { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; border: 2px solid #e2d6b5; background: #fff; text-align: center; transition: transform .15s; }
+.rei .corona { font-size: 2rem; }
+.rei .nom-rei { font-family: var(--f-cap); font-weight: 700; }
+.rei .desc { font-size: .76rem; color: var(--tinta2); }
+.rei input:checked + .fitxa { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+.rei input:focus-visible + .fitxa { outline: 3px solid var(--or); outline-offset: 2px; }
+.dues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.camp { display: grid; gap: 6px; min-width: 0; }
+.camp label, .camp .lbl { font-weight: 800; font-size: .82rem; letter-spacing: .05em; color: var(--tinta2); text-transform: uppercase; }
+.camp input, .camp textarea { width: 100%; border: 1px solid #d8cfb5; border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--tinta); }
+.camp textarea { min-height: 140px; resize: vertical; font-family: var(--f-ma); font-size: 1.15rem; line-height: 1.6; }
+.files-regal { display: grid; gap: 8px; }
+.fila-regal { display: flex; gap: 8px; }
+.fila-regal input { flex: 1; min-width: 0; border: 1px solid #d8cfb5; border-radius: 12px; padding: 9px 12px; background: #fff; color: var(--tinta); font-family: var(--f-ma); font-size: 1.1rem; }
+.fila-regal button { flex: none; width: 44px; border: 1px solid #d8cfb5; background: #fff; color: var(--perill); border-radius: 12px; cursor: pointer; font-size: 1.2rem; }
+.afegeix { justify-self: start; border: 1px dashed #c9b98d; background: transparent; color: #6b4e00; border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; }
+.accions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.error { color: var(--perill); font-weight: 700; margin: 0; }
+
+/* ===== EFECTES ===== */
+.vol { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(13,17,48,.82); text-align: center; padding: 16px; }
+.vol .sobre { font-size: 5rem; }
+.vol p { font-family: var(--f-cap); font-size: 1.4rem; color: var(--or-clar); margin: 8px 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .vol .sobre { animation: vola 1.9s cubic-bezier(.5,0,.6,1) forwards; }
+  @keyframes vola { 0% { transform: translateY(40px) scale(.6) rotate(-8deg); opacity: 0; } 25% { transform: translateY(0) scale(1.1) rotate(4deg); opacity: 1; } 60% { transform: translateY(-10px) scale(1) rotate(-4deg); } 100% { transform: translateY(-60vh) scale(.2) rotate(20deg); opacity: 0; } }
+  .espurna { position: fixed; pointer-events: none; z-index: 60; color: var(--or); font-size: 1rem; animation: esclata .9s ease-out forwards; }
+  @keyframes esclata { to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+}
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70; background: var(--or); color: #2a1f05; font-weight: 800; padding: 11px 20px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.45); max-width: calc(100% - 32px); text-align: center; }
+footer { text-align: center; color: var(--boira); font-size: .85rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="cel">
+  <div id="estels" aria-hidden="true"><div class="fugaç"></div></div>
+  <div class="hero">
+    <svg class="guia" viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="#f0c04f" d="M32 1l6.5 22.5L63 32l-24.5 8.5L32 63l-6.5-22.5L1 32l24.5-8.5z"/>
+      <path fill="#fff8e1" d="M32 15l3 13 13 4-13 4-3 13-3-13-13-4 13-4z"/>
+    </svg>
+    <span class="reis-noms">Melcior · Gaspar · Baltasar</span>
+    <h1>Cartes als Reis</h1>
+    <p class="lema">Escriu la teva carta, digues què demanes i descobreix què demanen els altres. Si vols fer un regal, marca'l perquè ningú no el repeteixi.</p>
+    <div class="compte" id="compte"></div>
+  </div>
+  <div class="desert" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 80 Q 200 40 420 78 T 820 70 T 1200 74 V120 H0z" fill="#a8713a"/>
+      <path d="M0 96 Q 260 64 560 98 T 1200 92 V120 H0z" fill="#c98f4a"/>
+    </svg>
+    <div class="caravana"><span>🐪</span> <span>🐫</span> <span>🐪</span></div>
+    <button class="tio" id="tio" type="button" aria-label="El tió (pica'l perquè cagui!)" title="Pica'l perquè cagui!">
+      <svg viewBox="0 0 110 80" aria-hidden="true">
+        <ellipse cx="55" cy="75" rx="46" ry="4" fill="rgba(0,0,0,.22)"/>
+        <!-- potes -->
+        <path d="M24 52 L20 73 M33 54 L32 73" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>
+        <!-- tronc -->
+        <rect x="18" y="30" width="80" height="30" rx="14" fill="#8a5a2b"/>
+        <path d="M40 36 Q55 34 70 37 M44 50 Q60 48 78 51 M56 43 Q66 42 80 44" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <!-- manta de quadres -->
+        <path d="M44 26 Q72 20 100 30 L102 62 Q74 66 46 62 Z" fill="#c8202f"/>
+        <path d="M53 25 L55 63 M67 23 L68 64 M81 24 L82 64 M95 28 L96 62" stroke="#f3d27a" stroke-width="2.2" opacity=".9"/>
+        <path d="M45 38 Q73 32 101 41 M46 51 Q74 47 102 53" stroke="#7d0f1a" stroke-width="2.2" opacity=".8" fill="none"/>
+        <!-- cara (tall del tronc) -->
+        <ellipse cx="22" cy="44" rx="13" ry="16" fill="#e0b27a" stroke="#8a5a2b" stroke-width="2"/>
+        <ellipse cx="22" cy="44" rx="8" ry="10" fill="none" stroke="#c9955a" stroke-width="1"/>
+        <circle cx="17.5" cy="40" r="1.8" fill="#2b2540"/><circle cx="26.5" cy="40" r="1.8" fill="#2b2540"/>
+        <ellipse cx="22" cy="45" rx="2.2" ry="1.8" fill="#c8202f"/>
+        <path d="M16 49 Q22 54 28 49" stroke="#2b2540" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="14.5" cy="46" r="2" fill="#f09a8a" opacity=".7"/><circle cx="29.5" cy="46" r="2" fill="#f09a8a" opacity=".7"/>
+        <!-- barretina -->
+        <path d="M10 31 Q12 18 26 19 Q38 20 36 28 Q43 28 43 35 Q39 33 35 32 L11 33 Z" fill="#c8202f"/>
+        <rect x="9" y="30" width="27" height="5" rx="2" fill="#a3121f"/>
+      </svg>
+    </button>
+    <svg class="creu" viewBox="0 0 60 100" aria-hidden="true">
+      <!-- creu invertida -->
+      <rect x="27" y="2" width="6" height="96" rx="1.5" fill="#7a4f28"/>
+      <rect x="6" y="64" width="48" height="6" rx="1.5" fill="#7a4f28"/>
+      <path d="M29 8 V94 M10 67 H50" stroke="#5e3b1c" stroke-width=".8" opacity=".6"/>
+      <!-- cames (a dalt) -->
+      <path d="M28 8 L28 34 M32 8 L32 34" stroke="#f2c29a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="30" cy="9" r="1.4" fill="#8a8a8a"/>
+      <!-- drap -->
+      <path d="M24 33 H36 L35 43 Q30 46 25 43 Z" fill="#fbf6ea"/>
+      <!-- tors -->
+      <path d="M25 43 Q30 41 35 43 L36 63 Q30 65 24 63 Z" fill="#f2c29a"/>
+      <!-- braços estesos sobre el travesser -->
+      <path d="M25 62 Q17 64 9 66 M35 62 Q43 64 51 66" stroke="#f2c29a" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <circle cx="9" cy="67" r="1.3" fill="#8a8a8a"/><circle cx="51" cy="67" r="1.3" fill="#8a8a8a"/>
+      <!-- cap cap per avall: barba amunt, cabells que pengen avall -->
+      <path d="M23 80 Q22 93 26 96 L34 96 Q38 93 37 80 Z" fill="#6b4423"/>
+      <circle cx="30" cy="78" r="7" fill="#f2c29a"/>
+      <path d="M25 74 Q30 68 35 74 Q33 72 30 72 Q27 72 25 74 Z" fill="#6b4423"/>
+      <circle cx="27.5" cy="80" r="1.1" fill="#2b2540"/><circle cx="32.5" cy="80" r="1.1" fill="#2b2540"/>
+      <path d="M27.5 76 Q30 74.5 32.5 76" stroke="#2b2540" stroke-width=".9" fill="none" stroke-linecap="round"/>
+      <!-- aurèola -->
+      <ellipse cx="30" cy="92" rx="10" ry="2.6" fill="none" stroke="#f0c04f" stroke-width="1.6"/>
+    </svg>
+    <button class="dimoni" id="dimoni" type="button" aria-label="Un dimoni amagat" title="Psst…">
+      <svg viewBox="0 0 50 36" aria-hidden="true">
+        <!-- banyes -->
+        <path d="M13 12 Q8 4 11 0 Q14 6 18 9 Z" fill="#3a2a2a"/>
+        <path d="M37 12 Q42 4 39 0 Q36 6 32 9 Z" fill="#3a2a2a"/>
+        <!-- cap -->
+        <ellipse cx="25" cy="20" rx="13" ry="12" fill="#c21f2f"/>
+        <!-- ulls mirant cap a la creu -->
+        <g class="ulls">
+          <ellipse cx="20" cy="18" rx="3.6" ry="3" fill="#ffe680"/><ellipse cx="30" cy="18" rx="3.6" ry="3" fill="#ffe680"/>
+          <circle cx="22" cy="18" r="1.5" fill="#1a1010"/><circle cx="32" cy="18" r="1.5" fill="#1a1010"/>
+        </g>
+        <path d="M15.5 13.5 L23 16 M34.5 13.5 L27 16" stroke="#3a1010" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M20 24 Q25 27.5 30 24" stroke="#3a1010" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M22 24.6 L23 26.3 L24 24.9 M26 24.9 L27 26.3 L28 24.6" fill="#fff"/>
+        <!-- mans que s'agafen a la sorra -->
+        <path d="M6 28 l2 -4 l1.5 3 l1.5 -3 l1.5 3 l1 -3 l1 5 Z M44 28 l-2 -4 l-1.5 3 l-1.5 -3 l-1.5 3 l-1 -3 l-1 5 Z" fill="#c21f2f"/>
+        <!-- munt de sorra al davant -->
+        <path d="M0 36 Q4 26 14 27 Q25 23 36 27 Q46 26 50 36 Z" fill="#c98f4a"/>
+      </svg>
+    </button>
+    <button class="caganer" id="caganer" type="button" aria-label="El caganer (prem-lo!)" title="Psst… prem-me!">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <!-- ombra -->
+        <ellipse cx="38" cy="74" rx="30" ry="4" fill="rgba(0,0,0,.22)"/>
+        <!-- barretina -->
+        <path d="M24 17 Q26 3 40 4 Q52 5 50 14 Q58 14 58 22 Q54 20 50 19 L26 19 Z" fill="#c8202f"/>
+        <rect x="23" y="16" width="29" height="5" rx="2" fill="#a3121f"/>
+        <!-- cap -->
+        <circle cx="37" cy="26" r="9" fill="#f2c29a"/>
+        <circle cx="34" cy="25" r="1.3" fill="#2b2540"/><circle cx="40" cy="25" r="1.3" fill="#2b2540"/>
+        <path d="M33.5 29.5 Q37 31 40.5 29.5" stroke="#2b2540" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="31.5" cy="28.5" r="1.6" fill="#f09a8a" opacity=".7"/><circle cx="42.5" cy="28.5" r="1.6" fill="#f09a8a" opacity=".7"/>
+        <!-- pipa -->
+        <path d="M40.5 30 L48 33" stroke="#5a3a1e" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="47" y="30" width="4" height="5" rx="1" fill="#5a3a1e"/>
+        <!-- camisa i faixa -->
+        <path d="M27 35 Q37 32 47 35 L49 50 L25 50 Z" fill="#fbf6ea"/>
+        <rect x="25" y="47" width="24" height="5" rx="1.5" fill="#c8202f"/>
+        <!-- braços abraçant els genolls -->
+        <path d="M27 38 Q20 46 24 54" stroke="#fbf6ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M47 38 Q54 46 50 54" stroke="#fbf6ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="55" r="2.6" fill="#f2c29a"/><circle cx="50" cy="55" r="2.6" fill="#f2c29a"/>
+        <!-- cuixes a la gatzoneta -->
+        <path d="M26 52 Q22 58 26 64 L32 64 L33 53 Z" fill="#f2c29a"/>
+        <path d="M48 52 Q52 58 48 64 L42 64 L41 53 Z" fill="#f2c29a"/>
+        <!-- pantalons abaixats als turmells -->
+        <rect x="22" y="62" width="30" height="7" rx="3" fill="#2d2a3a"/>
+        <!-- espardenyes -->
+        <ellipse cx="25" cy="71" rx="6" ry="2.6" fill="#e8dcc0" stroke="#3a3a4a" stroke-width=".8"/>
+        <ellipse cx="49" cy="71" rx="6" ry="2.6" fill="#e8dcc0" stroke="#3a3a4a" stroke-width=".8"/>
+        <!-- la caca -->
+        <g class="caca">
+          <path d="M60 72 Q56 72 57 69 Q55 68 57.5 66 Q57 63 61 63.5 Q61.5 60 64 60.5 Q66 61 65 63.5 Q69 63.5 68 66.5 Q71 68 69 70 Q69.5 72 66 72 Z" fill="#7a4a1f"/>
+          <path d="M58.5 66.5 Q63 68 67.5 66.5 M60 69.5 Q64 71 68 69.5" stroke="#5a3412" stroke-width=".9" fill="none"/>
+          <path class="tuf" d="M60 57 q-2 -3 0 -6 q2 -3 0 -6" stroke="#9aa06a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path class="tuf t2" d="M66 56 q-2 -3 0 -6 q2 -3 0 -6" stroke="#9aa06a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span class="plof" id="plof" aria-hidden="true">PLOF!</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="mode-prova" class="avis" hidden>Mode de prova: estàs veient la pàgina des de l'ordinador, amb cartes d'exemple. Res del que facis aquí no es desa. Quan s'hi connecti el full de Google, funcionarà de veritat.</div>
+
+  <section class="qui" aria-label="Qui ets">
+    <div class="qui-camp" id="qui-camp">
+      <label for="qui">Qui ets?</label>
+      <input id="qui" type="text" maxlength="40" placeholder="Escriu el teu nom" autocomplete="given-name">
+      <small>Serveix per marcar els regals que fas tu i per amagar-te les sorpreses de la teva carta.</small>
+    </div>
+    <button class="btn" id="nova" type="button">✉️ Escriu la teva carta</button>
+  </section>
+
+  <div id="estat" class="avis" hidden></div>
+
+  <section id="editor" class="editor" hidden aria-labelledby="ed-titol">
+    <h2 id="ed-titol">La meva carta als Reis</h2>
+    <div>
+      <p class="pas">1 · A quin rei escrius?</p>
+      <div class="reis" role="radiogroup" aria-label="Rei">
+        <label class="rei" style="--c: var(--melcior)"><input type="radio" name="rei" value="Melcior"><span class="fitxa"><span class="corona">👑</span><span class="nom-rei">Melcior</span><span class="desc">Porta l'or</span></span></label>
+        <label class="rei" style="--c: var(--gaspar)"><input type="radio" name="rei" value="Gaspar"><span class="fitxa"><span class="corona">🎁</span><span class="nom-rei">Gaspar</span><span class="desc">Porta l'encens</span></span></label>
+        <label class="rei" style="--c: var(--baltasar)"><input type="radio" name="rei" value="Baltasar"><span class="fitxa"><span class="corona">⭐</span><span class="nom-rei">Baltasar</span><span class="desc">Porta la mirra</span></span></label>
+        <label class="rei" style="--c: var(--tots)"><input type="radio" name="rei" value="Tots" checked><span class="fitxa"><span class="corona">🐪</span><span class="nom-rei">Als tres</span><span class="desc">Melcior, Gaspar i Baltasar</span></span></label>
+      </div>
+    </div>
+    <div>
+      <p class="pas">2 · Qui ets?</p>
+      <div class="dues">
+        <div class="camp"><label for="f-nom">El teu nom</label><input id="f-nom" type="text" maxlength="40" placeholder="Per exemple: Laia"></div>
+        <div class="camp"><label for="f-fam">Família</label><input id="f-fam" type="text" maxlength="40" placeholder="Per exemple: Família Puig" list="llista-fam"><datalist id="llista-fam"></datalist></div>
+      </div>
+    </div>
+    <div class="camp">
+      <p class="pas"><label for="f-text">3 · Escriu la carta</label></p>
+      <textarea id="f-text" maxlength="3000" placeholder="Aquest any m'he portat molt bé perquè…"></textarea>
+    </div>
+    <div class="camp">
+      <p class="pas" id="lbl-regals">4 · Què demanes?</p>
+      <div class="files-regal" id="files-regal" aria-labelledby="lbl-regals"></div>
+      <button class="afegeix" id="afegeix" type="button">+ Afegeix un altre regal</button>
+    </div>
+    <p class="error" id="f-error" hidden></p>
+    <div class="accions">
+      <button class="btn fluix" id="cancel" type="button">Cancel·la</button>
+      <button class="btn" id="envia" type="button">⭐ Envia la carta a Orient</button>
+    </div>
+  </section>
+
+  <div class="xifres" id="xifres"></div>
+  <div class="filtres" id="filtres" role="group" aria-label="Filtra per família"></div>
+  <main id="llista"></main>
+
+  <footer>Les cartes es guarden per a tota la família. Les reserves dels regals de la teva carta queden amagades perquè siguin sorpresa.</footer>
+</div>
+
+<div class="vol" id="vol" hidden role="status"><div><div class="sobre">✉️</div><p>La teva carta ja vola cap a Orient!</p></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, props) {
+    var n = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+    props = props || {};
+    Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? "" : v);
+    });
+    kids.forEach(function (c) { if (c) n.append(c); });
+    return n;
+  }
+  var mem = { get: function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function norm(s) { return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  var REIS = { Melcior: { ic: "👑", s: "Estimat rei Melcior," }, Gaspar: { ic: "🎁", s: "Estimat rei Gaspar," }, Baltasar: { ic: "⭐", s: "Estimat rei Baltasar," }, Tots: { ic: "🐪", s: "Benvolguts Reis Mags," } };
+
+  /* ---------- connexió amb Google (o mode de prova) ---------- */
+  // Adreça de l'aplicació web d'Apps Script (acaba en /exec). Buida = mode de prova.
+  var API_URL = "";
+  var DINS_GOOGLE = !!(window.google && google.script && google.script.run);
+  var REAL = DINS_GOOGLE || !!API_URL;
+  var prova = {
+    cartes: [
+      { id: "p1", nom: "Laia (exemple)", familia: "Família d'exemple", rei: "Melcior", text: "Aquest any he après a anar en bici sense rodetes i he ajudat a parar taula.", creat: 1 },
+      { id: "p2", nom: "Avi Pere (exemple)", familia: "Família d'exemple", rei: "Tots", text: "Ja ho tinc tot. Només demano que estiguem tots junts.", creat: 2 }
+    ],
+    regals: [
+      { id: "g1", cartaId: "p1", text: "Un casc de bici lila", qui: "" },
+      { id: "g2", cartaId: "p1", text: "Un llibre de dinosaures", qui: "Tieta Marta" },
+      { id: "g3", cartaId: "p2", text: "Una bufanda de llana", qui: "" }
+    ]
+  };
+  function copia() { return JSON.parse(JSON.stringify(prova)); }
+  var FALS = {
+    obtenirDades: function () { return copia(); },
+    desarCarta: function (c) {
+      var id = c.id || "p" + Date.now();
+      var ex = prova.cartes.filter(function (x) { return x.id === id; })[0];
+      var dades = { id: id, nom: c.nom, familia: c.familia, rei: c.rei, text: c.text, creat: ex ? ex.creat : Date.now() };
+      if (ex) Object.assign(ex, dades); else prova.cartes.push(dades);
+      var vells = prova.regals.filter(function (r) { return r.cartaId === id; });
+      prova.regals = prova.regals.filter(function (r) { return r.cartaId !== id; });
+      c.regals.forEach(function (g) { var v = vells.filter(function (r) { return r.id === g.id; })[0]; prova.regals.push({ id: g.id || "g" + Math.random().toString(36).slice(2), cartaId: id, text: g.text, qui: v ? v.qui : "" }); });
+      return { ok: true, id: id, dades: copia() };
+    },
+    esborrarCarta: function (id) { prova.cartes = prova.cartes.filter(function (c) { return c.id !== id; }); prova.regals = prova.regals.filter(function (r) { return r.cartaId !== id; }); return { ok: true, dades: copia() }; },
+    reservarRegal: function (id, nom) { var r = prova.regals.filter(function (x) { return x.id === id; })[0]; if (r.qui && norm(r.qui) !== norm(nom)) return { ok: false, msg: "Ja el regala " + r.qui + ".", dades: copia() }; r.qui = nom; return { ok: true, dades: copia() }; },
+    alliberarRegal: function (id, nom) { var r = prova.regals.filter(function (x) { return x.id === id; })[0]; if (r && norm(r.qui) === norm(nom)) r.qui = ""; return { ok: true, dades: copia() }; }
+  };
+  function api(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (ok, ko) {
+      if (DINS_GOOGLE) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(ko); r[fn].apply(r, args); }
+      else if (API_URL) {
+        fetch(API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: fn, args: args }) })
+          .then(function (resp) { if (!resp.ok) throw new Error("HTTP " + resp.status); return resp.json(); })
+          .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || "Error del servidor"); ok(j.result); })
+          .catch(ko);
+      }
+      else setTimeout(function () { try { ok(FALS[fn].apply(null, args)); } catch (e) { ko(e); } }, 250);
+    });
+  }
+
+  /* ---------- estat ---------- */
+  var S = { cartes: [], regals: [], carregat: false, error: "", filtre: "", editant: null, confirma: null, ocupat: {} };
+  var qui = $("qui");
+  qui.value = mem.get("reis_nom");
+  function jo() { return qui.value.trim(); }
+  var tq;
+  qui.addEventListener("input", function () { $("qui-camp").classList.remove("cal"); clearTimeout(tq); tq = setTimeout(function () { mem.set("reis_nom", jo()); pinta(); }, 350); });
+
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 2800); }
+  function espurnes(node) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !node) return;
+    var r = node.getBoundingClientRect();
+    for (var i = 0; i < 10; i++) {
+      var a = (Math.PI * 2 * i) / 10, d = 40 + Math.random() * 30;
+      var s = el("span", { class: "espurna", text: i % 2 ? "★" : "✦", "aria-hidden": "true" });
+      s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.append(s); setTimeout(function (x) { x.remove(); }.bind(null, s), 950);
+    }
+  }
+  function aplica(res) { if (res && res.dades) { S.cartes = res.dades.cartes || []; S.regals = res.dades.regals || []; S.carregat = true; S.error = ""; } pinta(); }
+  function carrega() {
+    return api("obtenirDades").then(function (d) { aplica({ dades: d }); })
+      .catch(function () { S.error = "No s'han pogut carregar les cartes. Comprova la connexió i torna a obrir la pàgina."; pinta(); });
+  }
+
+  /* ---------- cel ---------- */
+  (function () {
+    var box = $("estels");
+    for (var i = 0; i < 70; i++) {
+      var s = el("span", { class: "estel" });
+      s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 70 + "%";
+      var m = Math.random() < .2 ? 3 : 2; s.style.width = s.style.height = m + "px";
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+      box.append(s);
+    }
+    var ara = new Date(), any = ara.getFullYear();
+    var nit = new Date(any, 0, 6);
+    if (ara >= new Date(any, 0, 7)) nit = new Date(any + 1, 0, 6);
+    var dies = Math.ceil((nit - ara) / 86400000);
+    var c = $("compte");
+    if (dies <= 0) c.replaceChildren(el("span", { text: "Avui és el dia de Reis! 🎉" }));
+    else if (dies === 1) c.replaceChildren(el("span", { text: "Aquesta nit arriben els Reis! 🐪" }));
+    else c.replaceChildren(el("span", { text: "Falten" }), el("b", { text: String(dies) }), el("span", { text: "dies per a la Nit de Reis" }));
+  })();
+
+  /* ---------- caganer ---------- */
+  (function () {
+    var frases = [
+      "💩 Plof! El caganer també ha escrit la seva carta…",
+      "💩 Diu el caganer que vol paper de vàter per Reis!",
+      "💩 Shhh! El caganer està concentrat, no el molestis.",
+      "💩 Els camells han passat de llarg… per si de cas!",
+      "💩 Si no et portes bé, els Reis et portaran carbó… i el caganer, això!"
+    ];
+    var i = 0, b = $("caganer"), tc;
+    b.addEventListener("click", function () {
+      b.classList.remove("fet"); void b.offsetWidth; b.classList.add("fet");
+      toast(frases[i % frases.length]); i++;
+      clearTimeout(tc); tc = setTimeout(function () { b.classList.remove("fet"); }, 1800);
+    });
+  })();
+
+  /* ---------- dimoni ---------- */
+  (function () {
+    var frases = ["😈 Psst… no diguis que m'has vist!", "😈 Jo també vull regals… però no surto a cap carta.", "😈 Els Reis no em porten mai res. Per què serà?"];
+    var i = 0;
+    $("dimoni").addEventListener("click", function () { toast(frases[i % frases.length]); i++; });
+  })();
+
+  /* ---------- tió ---------- */
+  (function () {
+    var canco = ["🪵 Caga tió,", "🪵 ametlles i torró!", "🪵 No caguis arengades,", "🪵 que són massa salades.", "🪵 Caga torrons, que són més bons!"];
+    var regals = [["🍫", "un tros de torró"], ["🍬", "una grapada de caramels"], ["🎁", "un regal sorpresa"], ["🧦", "uns mitjons de llana"], ["🍭", "una piruleta gegant"], ["🥜", "un sac d'avellanes"], ["🎮", "un videojoc"], ["📚", "un llibre"], ["🧸", "un osset de peluix"]];
+    var cop = 0, b = $("tio");
+    b.addEventListener("click", function () {
+      b.classList.remove("picat"); void b.offsetWidth; b.classList.add("picat");
+      var bast = el("span", { class: "bastonada", text: "🥢", "aria-hidden": "true" });
+      b.append(bast); setTimeout(function () { bast.remove(); }, 400);
+      if (cop < canco.length - 1) { toast(canco[cop]); cop++; return; }
+      var r = regals[Math.floor(Math.random() * regals.length)];
+      var g = el("span", { class: "regalet", text: r[0], "aria-hidden": "true" });
+      b.append(g); setTimeout(function () { g.remove(); }, 1700);
+      espurnes(b);
+      toast(canco[cop] + " … El tió ha cagat " + r[1] + "! " + r[0]);
+      cop = 0;
+    });
+  })();
+
+  /* ---------- formulari ---------- */
+  function filaRegal(valor, id) {
+    var inp = el("input", { type: "text", maxlength: "120", placeholder: "Què demanes?", "aria-label": "Regal" });
+    inp.value = valor || ""; if (id) inp.dataset.id = id;
+    var fila = el("div", { class: "fila-regal" }, inp, el("button", { type: "button", text: "×", "aria-label": "Treu aquest regal", onclick: function () { fila.remove(); if (!$("files-regal").children.length) $("files-regal").append(filaRegal()); } }));
+    return fila;
+  }
+  function obre(c) {
+    S.editant = c ? c.id : null;
+    $("ed-titol").textContent = c ? "Edita la carta" : "La meva carta als Reis";
+    $("envia").textContent = c ? "Desa els canvis" : "⭐ Envia la carta a Orient";
+    var rei = (c && c.rei) || "Tots";
+    document.querySelectorAll('input[name="rei"]').forEach(function (r) { r.checked = r.value === rei; });
+    $("f-nom").value = c ? c.nom : jo();
+    $("f-fam").value = c ? c.familia : mem.get("reis_fam");
+    $("f-text").value = c ? c.text : "";
+    var box = $("files-regal"); box.replaceChildren();
+    var gs = c ? S.regals.filter(function (r) { return r.cartaId === c.id; }) : [];
+    if (gs.length) gs.forEach(function (g) { box.append(filaRegal(g.text, g.id)); });
+    else for (var i = 0; i < 3; i++) box.append(filaRegal());
+    $("f-error").hidden = true; $("editor").hidden = false;
+    $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function tanca() { $("editor").hidden = true; S.editant = null; }
+  $("nova").addEventListener("click", function () { obre(null); });
+  $("cancel").addEventListener("click", tanca);
+  $("afegeix").addEventListener("click", function () { var f = filaRegal(); $("files-regal").append(f); f.querySelector("input").focus(); });
+  $("envia").addEventListener("click", function () {
+    var err = $("f-error");
+    var reiSel = document.querySelector('input[name="rei"]:checked');
+    var carta = {
+      id: S.editant, rei: reiSel ? reiSel.value : "Tots",
+      nom: $("f-nom").value.trim(), familia: $("f-fam").value.trim(), text: $("f-text").value.trim(),
+      regals: Array.prototype.map.call($("files-regal").querySelectorAll("input"), function (i) { return { id: i.dataset.id || "", text: i.value.trim() }; }).filter(function (g) { return g.text; })
+    };
+    if (!carta.nom) { err.textContent = "Escriu el teu nom."; err.hidden = false; $("f-nom").focus(); return; }
+    if (!carta.text && !carta.regals.length) { err.textContent = "Escriu la carta o afegeix almenys un regal."; err.hidden = false; return; }
+    var nova = !S.editant, b = $("envia"); b.disabled = true; err.hidden = true;
+    if (nova) $("vol").hidden = false;
+    var anim = new Promise(function (ok) { setTimeout(ok, nova ? 1900 : 0); });
+    Promise.all([api("desarCarta", carta), anim]).then(function (res) {
+      mem.set("reis_fam", carta.familia);
+      if (!jo()) { qui.value = carta.nom; mem.set("reis_nom", carta.nom); }
+      $("vol").hidden = true; tanca(); aplica(res[0]);
+      toast(nova ? "Carta enviada! Els Reis ja la tenen ✨" : "Canvis desats");
+    }).catch(function () {
+      $("vol").hidden = true; err.textContent = "No s'ha pogut enviar. Revisa la connexió i torna-ho a provar."; err.hidden = false;
+    }).then(function () { b.disabled = false; });
+  });
+
+  /* ---------- regals ---------- */
+  function reserva(g, boto) {
+    if (!jo()) { $("qui-camp").classList.add("cal"); qui.focus(); qui.scrollIntoView({ behavior: "smooth", block: "center" }); toast("Primer escriu el teu nom a «Qui ets?»"); return; }
+    if (S.ocupat[g.id]) return;
+    espurnes(boto);
+    S.ocupat[g.id] = 1; pinta();
+    api("reservarRegal", g.id, jo()).then(function (res) {
+      delete S.ocupat[g.id]; aplica(res);
+      toast(res.ok ? "Apuntat! «" + g.text + "» el regales tu 🎁" : res.msg);
+    }).catch(function () { delete S.ocupat[g.id]; pinta(); toast("No s'ha pogut marcar. Torna-ho a provar."); });
+  }
+  function allibera(g) {
+    S.ocupat[g.id] = 1; pinta();
+    api("alliberarRegal", g.id, jo()).then(function (res) { delete S.ocupat[g.id]; aplica(res); toast("Has deixat lliure aquest regal"); })
+      .catch(function () { delete S.ocupat[g.id]; pinta(); toast("No s'ha pogut desfer."); });
+  }
+  function esborra(c) {
+    api("esborrarCarta", c.id).then(function (res) { S.confirma = null; aplica(res); toast("Carta esborrada"); })
+      .catch(function () { toast("No s'ha pogut esborrar."); });
+  }
+
+  /* ---------- pintar ---------- */
+  function pinta() {
+    $("mode-prova").hidden = REAL;
+    var est = $("estat");
+    var m = S.error || (!S.carregat ? "Els patges estan portant les cartes…" : "");
+    est.textContent = m; est.hidden = !m;
+
+    var fams = Array.from(new Set(S.cartes.map(function (c) { return String(c.familia || "").trim(); }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, "ca"); });
+    $("llista-fam").replaceChildren.apply($("llista-fam"), fams.map(function (f) { return el("option", { value: f }); }));
+    if (S.filtre && fams.indexOf(S.filtre) < 0) S.filtre = "";
+    var fb = $("filtres");
+    if (fams.length > 1) {
+      fb.replaceChildren.apply(fb, [el("button", { class: "xip", type: "button", "aria-pressed": String(!S.filtre), text: "Totes les famílies", onclick: function () { S.filtre = ""; pinta(); } })]
+        .concat(fams.map(function (f) { return el("button", { class: "xip", type: "button", "aria-pressed": String(S.filtre === f), text: f, onclick: function () { S.filtre = f; pinta(); } }); })));
+      fb.hidden = false;
+    } else fb.hidden = true;
+
+    var xf = $("xifres");
+    if (S.cartes.length) {
+      var lliures = S.regals.filter(function (r) { return !r.qui; }).length;
+      var meus = jo() ? S.regals.filter(function (r) { return r.qui && norm(r.qui) === norm(jo()); }).length : null;
+      var x = function (n, t) { return el("span", {}, el("b", { text: String(n) }), document.createTextNode(" " + t)); };
+      xf.replaceChildren.apply(xf, [x(S.cartes.length, S.cartes.length === 1 ? "carta" : "cartes"), x(S.regals.length, "regals demanats"), x(lliures, "encara lliures"), meus !== null ? x(meus, "que regales tu") : null].filter(Boolean));
+    } else xf.replaceChildren();
+
+    var ll = $("llista");
+    var visibles = S.cartes.filter(function (c) { return !S.filtre || String(c.familia || "").trim() === S.filtre; })
+      .sort(function (a, b) { return String(a.familia).localeCompare(String(b.familia), "ca") || (a.creat || 0) - (b.creat || 0); });
+    if (!visibles.length) {
+      if (!S.carregat) { ll.replaceChildren(); return; }
+      ll.replaceChildren(el("div", { class: "buit" }, el("span", { class: "gran", text: "📜", "aria-hidden": "true" }),
+        el("h2", { text: "Encara no hi ha cap carta" }),
+        el("p", { text: "Els Reis esperen les vostres cartes. Sigues el primer de la família a escriure-la!" }),
+        el("button", { class: "btn", type: "button", text: "✉️ Escriu la primera carta", onclick: function () { obre(null); } })));
+      return;
+    }
+    ll.replaceChildren(el("div", { class: "graella" }, ...visibles.map(fitxa)));
+  }
+
+  function fitxa(c) {
+    var rei = REIS[c.rei] || REIS.Tots;
+    var meva = jo() && norm(c.nom) === norm(jo());
+    var gs = S.regals.filter(function (r) { return r.cartaId === c.id; });
+    var items = gs.map(function (g) {
+      var dreta = null;
+      if (meva) dreta = null;
+      else if (S.ocupat[g.id]) dreta = el("span", { class: "etiq meu", text: "Un moment…" });
+      else if (g.qui && norm(g.qui) === norm(jo())) dreta = el("span", { style: "display:flex;gap:4px;align-items:center" }, el("span", { class: "etiq meu", text: "★ Ho regales tu" }), el("button", { class: "desfer", type: "button", text: "desfer", onclick: function () { allibera(g); } }));
+      else if (g.qui) dreta = el("span", { class: "etiq agafat", text: "✓ Ho regala " + g.qui });
+      else { var b = el("button", { class: "regalo", type: "button", text: "🎁 Jo ho regalo", "aria-label": "Jo regalo " + g.text }); b.addEventListener("click", function () { reserva(g, b); }); dreta = b; }
+      return el("li", { class: "regal" }, el("span", { class: "regal-text", text: g.text }), dreta);
+    });
+    var peu = el("div", { class: "peu" });
+    if (S.confirma === c.id) peu.append(el("span", { class: "confirma" }, document.createTextNode("Segur que l'esborres?"),
+      el("button", { class: "enllac perill", type: "button", text: "Sí, esborra-la", onclick: function () { esborra(c); } }),
+      el("button", { class: "enllac", type: "button", text: "No", onclick: function () { S.confirma = null; pinta(); } })));
+    else peu.append(el("button", { class: "enllac", type: "button", text: "✎ Edita", onclick: function () { obre(c); } }),
+      el("button", { class: "enllac perill", type: "button", text: "Esborra", onclick: function () { S.confirma = c.id; pinta(); } }));
+    return el("article", { class: "carta", "data-rei": c.rei || "Tots" },
+      el("span", { class: "segell", text: rei.ic, "aria-hidden": "true" }),
+      el("h2", { text: c.nom || "Sense nom" }),
+      c.familia ? el("span", { class: "familia", text: c.familia }) : null,
+      el("p", { class: "salutacio", text: rei.s }),
+      c.text ? el("p", { class: "cos", text: c.text }) : null,
+      gs.length ? el("p", { class: "demano", text: "Us demano" }) : null,
+      gs.length ? el("ul", { class: "regals" }, ...items) : null,
+      meva && gs.length ? el("p", { class: "secret", text: "🤫 És la teva carta: no et diem qui et regala cada cosa. Sorpresa!" }) : null,
+      el("p", { class: "signa", text: "— " + (c.nom || "") }),
+      peu);
+  }
+
+  pinta();
+  carrega();
+  // refresca sol cada 30 s (quan la pàgina es veu i no s'està escrivint)
+  setInterval(function () { if (!document.hidden && $("editor").hidden) carrega(); }, 30000);
+})();
+</script>
+</body>
+</html>
